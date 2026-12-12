@@ -34,6 +34,10 @@ your changes. You can run `npm run jest -- -u` which will update any snapshots
 that need updating. Make sure to include those changes (if they exist) in your
 commit. Lint issues can be fixed automatically with `npm run lint:fix`.
 
+The Jest tests require Node.js >= 24.9, because Jest supports loading ESM-only
+dependencies only from this version on. `npm run test:smoke` verifies the plugin
+on all supported Node.js versions.
+
 ## Help needed
 
 Please feel free to create an issue to discuss.

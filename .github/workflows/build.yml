@@ -14,10 +14,29 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+        shell: bash
+
+      - run: npm run test
+        shell: bash
+
+  # Jest supports require(esm) only on Node.js >= 24.9,
+  # verify the plugin on older supported Node.js versions with the smoke test
+  node-compatibility:
+    runs-on: ubuntu-latest
+
     strategy:
       fail-fast: false
       matrix:
-        node-version: [22.x, 24.x]
+        node-version: [22.13.0, 22.x]
 
     steps:
       - uses: actions/checkout@v7
@@ -30,7 +49,7 @@ jobs:
       - run: npm ci
         shell: bash
 
-      - run: npm run test
+      - run: npm run test:smoke
         shell: bash
 
   # run the tests against older supported ESLint versions
