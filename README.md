@@ -5,11 +5,18 @@
 
 > Fully extendable eslint plugin for JSON i18n translation files.
 
+This project is a fork of
+[GoDaddy's eslint-plugin-i18n-json](https://github.com/godaddy/eslint-plugin-i18n-json),
+now maintained independently by [brdgm](https://github.com/brdgm) and published
+on npm as `@brdgm/eslint-plugin-i18n-json`. Development and releases are managed
+in this repository rather than contributed back to the original project.
+Please open issues and pull requests in
+[brdgm/eslint-plugin-i18n-json](https://github.com/brdgm/eslint-plugin-i18n-json),
+with pull requests targeting the `develop` branch.
+
 <p align="center">
   <img src="assets/logo-transparent.png" width="400" alt="logo"/>
 </p>
-
-🎉 [**Check out the introductory blog post!**](https://godaddy.github.io/2018/04/02/introducing-eslint-plugin-i18n-json/)
 
 ## Table of Contents
 
