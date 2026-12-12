@@ -66,8 +66,8 @@ const identicalPlaceholders = (context, source, sourceFilePath) => {
         message: '"filePath" rule option not specified.',
         loc: {
           start: {
-            line: 0,
-            col: 0
+            line: 1,
+            column: 0
           }
         }
       }
@@ -140,8 +140,8 @@ const identicalPlaceholders = (context, source, sourceFilePath) => {
       message: `\n${diff(expected, received)}`,
       loc: {
         start: {
-          line: 0,
-          col: 0
+          line: 1,
+          column: 0
         }
       }
     }

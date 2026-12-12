@@ -5,8 +5,13 @@ const isJSONFile = context => path.extname(context.filename || context.getFilena
 const INVALID_SOURCE = {
   valid: false,
   source: null,
-  sourceFilePath: null
+  sourceFilePath: null,
+  sourceStart: null,
+  sourceStartLine: null
 };
+
+// length of the comment opening token "/*"
+const COMMENT_OPENING_LENGTH = 2;
 
 module.exports = ({ context, node }) => {
   if (
@@ -19,13 +24,21 @@ module.exports = ({ context, node }) => {
     return INVALID_SOURCE;
   }
 
-  const { value: source } = node.comments[0];
+  const sourceComment = node.comments[0];
+  const { value: source } = sourceComment;
   const { value: sourceFilePath } = node.comments[1];
+
+  // position of the (trimmed) translation source within the linted text
+  const [leadingWhitespace] = (source || '').match(/^\s*/);
+  const sourceStart = sourceComment.range[0] + COMMENT_OPENING_LENGTH + leadingWhitespace.length;
+  const sourceStartLine = sourceComment.loc.start.line + (leadingWhitespace.match(/\n/g) || []).length;
 
   // valid source
   return {
     valid: true,
     source: source && source.trim(),
-    sourceFilePath: sourceFilePath && sourceFilePath.trim()
+    sourceFilePath: sourceFilePath && sourceFilePath.trim(),
+    sourceStart,
+    sourceStartLine
   };
 };

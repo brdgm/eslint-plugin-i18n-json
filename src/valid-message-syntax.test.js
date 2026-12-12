@@ -163,7 +163,8 @@ ruleTester.run('valid-message-syntax', rule, {
       errors: [
         {
           message: /Error configuring syntax validator\. Rule option specified: path\/to\/does-not-exist\.js\. Error: cannot find module /gi,
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     },
@@ -179,7 +180,8 @@ ruleTester.run('valid-message-syntax', rule, {
       errors: [
         {
           message: /"syntax" not specified in rule option/g,
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     }
