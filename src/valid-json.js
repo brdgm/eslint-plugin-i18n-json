@@ -6,7 +6,7 @@ const getTranslationFileSource = require('./util/get-translation-file-source');
 
 const lineRegex = /line\s+(\d+):?/i;
 
-const validJSON = ([{ linter } = {}], source) => {
+const validJSON = ([{ linter } = {}], source, sourceStartLine = 1) => {
   const errors = [];
   try {
     let parsed;
@@ -22,13 +22,15 @@ const validJSON = ([{ linter } = {}], source) => {
       throw new SyntaxError('Translation file must be a JSON object.');
     }
   } catch (e) {
-    const [, lineNumber = 0] = e.message.match(lineRegex) || [];
+    const [, lineNumber = 1] = e.message.match(lineRegex) || [];
+    // line numbers reported by the parser are relative to the translation source
+    const sourceLine = Math.max(Number.parseInt(lineNumber, 10) || 1, 1);
     errors.push({
       message: `\n${chalk.bold.red('Invalid JSON.')}\n\n${e}`,
       loc: {
         start: {
-          line: Number.parseInt(lineNumber, 10),
-          col: 0
+          line: (sourceStartLine + sourceLine) - 1,
+          column: 0
         }
       }
     });
@@ -58,14 +60,14 @@ module.exports = {
   create(context) {
     return {
       Program(node) {
-        const { valid, source } = getTranslationFileSource({
+        const { valid, source, sourceStartLine } = getTranslationFileSource({
           context,
           node
         });
         if (!valid) {
           return;
         }
-        const errors = validJSON(context.options, source);
+        const errors = validJSON(context.options, source, sourceStartLine);
         errors.forEach((error) => {
           context.report(error);
         });

@@ -69,8 +69,9 @@ ruleTester.run('valid-json', rule, {
       errors: [
         {
           message: /\nInvalid JSON\.\n\n.*/,
-          /* line: 0, */ // comment out, may return 3?
-          col: 0
+          // parse error on line 3 of the json, which starts on line 2
+          line: 4,
+          column: 1
         }
       ]
     },
@@ -83,8 +84,8 @@ ruleTester.run('valid-json', rule, {
       errors: [
         {
           message: /\nInvalid JSON\.\n\n.*/,
-          line: 0,
-          col: 0
+          line: 2,
+          column: 1
         }
       ]
     },
@@ -102,8 +103,9 @@ ruleTester.run('valid-json', rule, {
       errors: [
         {
           message: /\nInvalid JSON\.\n\n.*/,
-          line: 5,
-          col: 0
+          // linter reports line 5 of the json, which starts on line 2
+          line: 6,
+          column: 1
         }
       ]
     },
@@ -117,8 +119,8 @@ ruleTester.run('valid-json', rule, {
       errors: [
         {
           message: /\nInvalid JSON\.\n\n.*SyntaxError: Translation file must be a JSON object\./,
-          line: 0,
-          col: 0
+          line: 2,
+          column: 1
         }
       ]
     }

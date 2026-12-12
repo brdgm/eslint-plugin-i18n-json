@@ -1,5 +1,16 @@
 /* eslint-disable global-require */
 
+// the preprocessor wraps the json source into a comment,
+// prefixed with this string
+const SOURCE_PREFIX = '/* ';
+
+// fixes are reported on the preprocessed text, map them back to the original file
+const mapFix = error => (error.fix ? Object.assign({}, error, {
+  fix: Object.assign({}, error.fix, {
+    range: error.fix.range.map(index => Math.max(index - SOURCE_PREFIX.length, 0))
+  })
+}) : error);
+
 module.exports = {
   rules: {
     'valid-json': require('./src/valid-json'),
@@ -17,10 +28,13 @@ module.exports = {
 
         // note: due to the spaced comment rule, include
         // spaced comments
-        [`/* ${source.trim()} *//* ${filePath.trim()} */\n`],
+
+        // leading whitespace is kept, so that positions
+        // in the preprocessed text map to the original file
+        [`${SOURCE_PREFIX}${source.replace(/\s+$/, '')} *//* ${filePath.trim()} */\n`],
       // since we only return one line in the preprocess step,
       // we only care about the first array of errors
-      postprocess: ([errors]) => [...errors],
+      postprocess: ([errors]) => errors.map(mapFix),
       supportsAutofix: true
     }
   },

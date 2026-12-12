@@ -183,7 +183,8 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: '"filePath" rule option not specified.',
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     },
@@ -201,7 +202,8 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Error when calling custom key structure function/,
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     },
@@ -219,7 +221,8 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Error parsing or retrieving key structure comparison file/,
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     },
@@ -239,7 +242,8 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Error parsing or retrieving key structure comparison file based on "filePath" mapping/,
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     },
@@ -259,7 +263,8 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Current translation file does not have a matching entry in the "filePath" map/,
-          line: 0
+          line: 1,
+          column: 1
         }
       ]
     }
