@@ -14,6 +14,34 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22.x, 24.x]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - run: npm ci
+        shell: bash
+
+      - run: npm run test
+        shell: bash
+
+  # run the tests against older supported ESLint versions
+  eslint-compatibility:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        eslint-version: [8, 9]
+
     steps:
       - uses: actions/checkout@v7
 
@@ -25,5 +53,8 @@ jobs:
       - run: npm ci
         shell: bash
 
-      - run: npm run test
+      - run: npm install --no-save eslint@${{ matrix.eslint-version }}
+        shell: bash
+
+      - run: npm run jest
         shell: bash

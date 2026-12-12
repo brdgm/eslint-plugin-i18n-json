@@ -1,5 +1,5 @@
 const { RuleTester } = require('eslint');
-const strip = require('strip-ansi');
+const { default: strip } = require('strip-ansi');
 const runRule = require('../test/run-rule');
 const rule = require('./valid-message-syntax');
 

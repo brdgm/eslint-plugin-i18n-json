@@ -5,10 +5,10 @@
 
 /* eslint no-useless-concat: "off" */
 
-const chalk = require('chalk');
-const plur = require('plur');
-const logSymbols = require('log-symbols');
-const indentString = require('indent-string');
+const { default: chalk } = require('chalk');
+const { default: plur } = require('plur');
+const { default: logSymbols } = require('log-symbols');
+const { default: indentString } = require('indent-string');
 const path = require('path');
 
 const CWD = process.cwd();

@@ -1,7 +1,8 @@
 const formatter = require('./formatter');
-const stripAnsi = require('strip-ansi');
+const { default: stripAnsi } = require('strip-ansi');
 
-const strippedFormatter = (...args) => stripAnsi(formatter(...args));
+// file paths are displayed with the platform specific separator, normalize for snapshots
+const strippedFormatter = (...args) => stripAnsi(formatter(...args)).replace(/\\/g, '/');
 
 describe('formatter', () => {
   it('returns an empty string when there aren\'t any warnings or errors across all files', () => {

@@ -67,7 +67,7 @@ const getKeyStructureToMatch = (
 
   if (typeof filePath === 'string') {
     try {
-      keyStructure = requireNoCache(filePath); //eslint-disable-line
+      keyStructure = requireNoCache(filePath);
     } catch (e) {
       return {
         errors: [

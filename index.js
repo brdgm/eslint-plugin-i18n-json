@@ -1,5 +1,3 @@
-/* eslint-disable global-require */
-
 // the preprocessor wraps the json source into a comment,
 // prefixed with this string
 const SOURCE_PREFIX = '/* ';

@@ -1,6 +1,6 @@
 const { parse, TYPE } = require('@formatjs/icu-messageformat-parser');
 const { set, get } = require('lodash');
-const diff = require('jest-diff');
+const { diff } = require('jest-diff');
 const requireNoCache = require('./util/require-no-cache');
 const getTranslationFileSource = require('./util/get-translation-file-source');
 const deepForOwn = require('./util/deep-for-own');
