@@ -9,7 +9,7 @@ const noDifferenceRegex = /Compared\s+values\s+have\s+no\s+visual\s+difference/i
 const getKeyStructureFromMap = (filePathMap, sourceFilePath) => {
   // do a suffix match
   const match = Object.keys(filePathMap)
-    .filter(filePath => sourceFilePath.endsWith(filePath))
+    .filter((filePath) => sourceFilePath.endsWith(filePath))
     .pop();
   if (match) {
     try {
@@ -38,12 +38,13 @@ const getKeyStructureFromMap = (filePathMap, sourceFilePath) => {
 */
 
 const getKeyStructureToMatch = (
-  options = {},
+  options,
   currentTranslations,
   sourceFilePath
 ) => {
   let keyStructure = null;
-  let { filePath } = options;
+  const resolvedOptions = options || {};
+  let { filePath } = resolvedOptions;
 
   if (typeof filePath === 'string') {
     filePath = filePath.trim();
@@ -56,8 +57,8 @@ const getKeyStructureToMatch = (
           message: '"filePath" rule option not specified.',
           loc: {
             start: {
-              line: 0,
-              col: 0
+              line: 1,
+              column: 0
             }
           }
         }
@@ -75,8 +76,8 @@ const getKeyStructureToMatch = (
             message: `\n Error parsing or retrieving key structure comparison file from\n "${filePath}".\n Check the "filePath" option for this rule.\n ${e}`,
             loc: {
               start: {
-                line: 0,
-                col: 0
+                line: 1,
+                column: 0
               }
             }
           }
@@ -102,8 +103,8 @@ const getKeyStructureToMatch = (
             message: `\n Error when calling custom key structure function from\n "${filePath}".\n Check the "filePath" option for this rule.\n ${e}`,
             loc: {
               start: {
-                line: 0,
-                col: 0
+                line: 1,
+                column: 0
               }
             }
           }
@@ -125,8 +126,8 @@ const getKeyStructureToMatch = (
           message: `${e}`,
           loc: {
             start: {
-              line: 0,
-              col: 0
+              line: 1,
+              column: 0
             }
           }
         }
@@ -175,8 +176,8 @@ const identicalKeys = (context, source, sourceFilePath) => {
       message: `\n${diffString}`,
       loc: {
         start: {
-          line: 0,
-          col: 0
+          line: 1,
+          column: 0
         }
       }
     }

@@ -70,7 +70,7 @@ with pull requests targeting the `develop` branch.
 ### Requires
 
 - eslint >= 4.0.0
-- node >= 6.0.0
+- node >= 20.19.0
 
 ## Examples
 Check out the [Examples](examples/) folder to see different use cases.

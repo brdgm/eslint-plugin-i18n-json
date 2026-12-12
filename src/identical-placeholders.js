@@ -1,19 +1,21 @@
 const { parse, TYPE } = require('@formatjs/icu-messageformat-parser');
 const { set, get } = require('lodash');
-const diff = require('jest-diff');
+const { diff } = require('jest-diff');
 const requireNoCache = require('./util/require-no-cache');
 const getTranslationFileSource = require('./util/get-translation-file-source');
 const deepForOwn = require('./util/deep-for-own');
 
 const sortAstNodes = (a, b) => `${a.type}${a.value}`.localeCompare(`${b.type}${b.value}`);
 
-const flattenTags = (ast) => ast.flatMap(node =>
-  node.type === TYPE.tag ? flattenTags(node.children) : [node]);
+const flattenTags = (ast) => ast.flatMap((node) => (
+  node.type === TYPE.tag ? flattenTags(node.children) : [node]
+));
 
 const compareAst = (astA, astB, ignoreTags) => {
-  // Skip raw text, flatten tags when ignoreTags so placeholders inside tags are still checked
+  // Skip raw text, flatten tags when ignoreTags so placeholders inside tags are checked.
   const prepare = (ast) => (ignoreTags ? flattenTags(ast) : ast)
-    .filter(a => a.type !== TYPE.literal).sort(sortAstNodes);
+    .filter((a) => a.type !== TYPE.literal)
+    .sort(sortAstNodes);
   const astAFiltered = prepare(astA);
   const astBFiltered = prepare(astB);
 
@@ -37,14 +39,15 @@ const compareAst = (astA, astB, ignoreTags) => {
       const elementAOptions = Object.keys(elementA.options).sort();
       const elementBOptions = Object.keys(elementB.options).sort();
       if (
-        elementAOptions.length !== elementBOptions.length ||
-        elementAOptions.join('|') !== elementBOptions.join('|')
+        elementAOptions.length !== elementBOptions.length
+        || elementAOptions.join('|') !== elementBOptions.join('|')
       ) {
         return false;
       }
 
-      return elementAOptions.every(o =>
-        compareAst(elementA.options[o].value, elementB.options[o].value, ignoreTags));
+      return elementAOptions.every((o) => (
+        compareAst(elementA.options[o].value, elementB.options[o].value, ignoreTags)
+      ));
     }
 
     // Compare children for type 8 (rich text)
@@ -66,8 +69,8 @@ const identicalPlaceholders = (context, source, sourceFilePath) => {
         message: '"filePath" rule option not specified.',
         loc: {
           start: {
-            line: 0,
-            col: 0
+            line: 1,
+            column: 0
           }
         }
       }
@@ -140,8 +143,8 @@ const identicalPlaceholders = (context, source, sourceFilePath) => {
       message: `\n${diff(expected, received)}`,
       loc: {
         start: {
-          line: 0,
-          col: 0
+          line: 1,
+          column: 0
         }
       }
     }

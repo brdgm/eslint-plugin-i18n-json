@@ -27,8 +27,8 @@ const validJSON = ([{ linter } = {}], source) => {
       message: `\n${chalk.bold.red('Invalid JSON.')}\n\n${e}`,
       loc: {
         start: {
-          line: Number.parseInt(lineNumber, 10),
-          col: 0
+          line: Math.max(Number.parseInt(lineNumber, 10), 1),
+          column: 0
         }
       }
     });

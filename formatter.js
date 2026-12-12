@@ -30,7 +30,7 @@ const formatter = (results) => {
     totalErrorsCount += fileErrorCount;
     totalWarningsCount += fileWarningCount;
 
-    const relativePath = path.relative(CWD, filePath);
+    const relativePath = path.relative(CWD, filePath).replace(/\\/g, '/');
     const fileMessagesHeader = chalk.underline.white(relativePath);
 
     fileMessages.sort((a, b) => b.severity - a.severity); // display errors first
@@ -45,7 +45,7 @@ const formatter = (results) => {
     }).join('');
 
     return `${fileMessagesHeader}${formattedFileMessages}`;
-  }).filter(fileLintMessages => fileLintMessages.trim().length > 0);
+  }).filter((fileLintMessages) => fileLintMessages.trim().length > 0);
 
   let aggregateReport = formattedLintMessagesPerFile.join('\n\n');
 

@@ -1,6 +1,6 @@
 const { set, isPlainObject } = require('lodash');
-const diff = require('jest-diff');
-const prettyFormat = require('pretty-format');
+const { diff } = require('jest-diff');
+const { format: prettyFormat } = require('pretty-format');
 const icuValidator = require('./message-validators/icu');
 const notEmpty = require('./message-validators/not-empty');
 const isString = require('./message-validators/is-string');
@@ -92,8 +92,8 @@ const validMessageSyntax = (context, source) => {
         message: '"syntax" not specified in rule option.',
         loc: {
           start: {
-            line: 0,
-            col: 0
+            line: 1,
+            column: 0
           }
         }
       }
@@ -116,8 +116,8 @@ const validMessageSyntax = (context, source) => {
         message: `Error configuring syntax validator. Rule option specified: ${syntax}. ${e}`,
         loc: {
           start: {
-            line: 0,
-            col: 0
+            line: 1,
+            column: 0
           }
         }
       }
@@ -177,8 +177,8 @@ const validMessageSyntax = (context, source) => {
         message: `\n${diff(expected, received)}`,
         loc: {
           start: {
-            line: 0,
-            col: 0
+            line: 1,
+            column: 0
           }
         }
       }

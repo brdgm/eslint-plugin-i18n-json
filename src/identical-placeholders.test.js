@@ -40,7 +40,7 @@ const mismatchError = {
   errors: [
     {
       message: /Placeholders don't match/,
-      line: 0
+      line: 1
     }
   ]
 };
@@ -176,7 +176,7 @@ ruleTester.run('identical-placeholders', rule, {
       errors: [
         {
           message: '"filePath" rule option not specified.',
-          line: 0
+          line: 1
         }
       ]
     },

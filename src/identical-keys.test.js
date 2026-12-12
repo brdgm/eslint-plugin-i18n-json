@@ -39,13 +39,12 @@ jest.mock(
 
 jest.mock(
   'path/to/identity-structure.js',
-  () =>
-    jest
-      .fn()
-      .mockImplementationOnce(t => t)
-      .mockImplementationOnce(() => {
-        throw new Error('something went wrong');
-      }),
+  () => jest
+    .fn()
+    .mockImplementationOnce((t) => t)
+    .mockImplementationOnce(() => {
+      throw new Error('something went wrong');
+    }),
   {
     virtual: true
   }
@@ -53,10 +52,9 @@ jest.mock(
 
 jest.mock(
   'path/to/wrong-structure-generator.js',
-  () =>
-    jest.fn().mockImplementationOnce(() => ({
-      'other-key': 'other value'
-    })),
+  () => jest.fn().mockImplementationOnce(() => ({
+    'other-key': 'other value'
+  })),
   {
     virtual: true
   }
@@ -183,7 +181,7 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: '"filePath" rule option not specified.',
-          line: 0
+          line: 1
         }
       ]
     },
@@ -201,7 +199,7 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Error when calling custom key structure function/,
-          line: 0
+          line: 1
         }
       ]
     },
@@ -219,7 +217,7 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Error parsing or retrieving key structure comparison file/,
-          line: 0
+          line: 1
         }
       ]
     },
@@ -239,7 +237,7 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Error parsing or retrieving key structure comparison file based on "filePath" mapping/,
-          line: 0
+          line: 1
         }
       ]
     },
@@ -259,7 +257,7 @@ ruleTester.run('identical-keys', rule, {
       errors: [
         {
           message: /Current translation file does not have a matching entry in the "filePath" map/,
-          line: 0
+          line: 1
         }
       ]
     }

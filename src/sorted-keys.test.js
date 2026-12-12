@@ -3,7 +3,7 @@ const rule = require('./sorted-keys');
 
 jest.mock(
   'path/to/custom-sort.js',
-  () => translations => Object.keys(translations).sort((keyA, keyB) => keyA.localeCompare(keyB, 'de')),
+  () => (translations) => Object.keys(translations).sort((keyA, keyB) => keyA.localeCompare(keyB, 'de')),
   {
     virtual: true
   }
@@ -153,20 +153,15 @@ ruleTester.run('sorted-keys', rule, {
       errors: [
         {
           message: 'Keys should be sorted, please use --fix.',
-          line: 0,
-          fix: {
-            range: [0, 112],
-            text: JSON.stringify(
-              {
-                translationA: 'translation value a',
-                translationB: 'translation value b'
-              },
-              null,
-              2
-            )
-          }
+          line: 1
         }
-      ]
+      ],
+      output: `
+      /*{
+  "translationKeyA": "translation value a",
+  "translationKeyB": "translation value b"
+}*//*path/to/file.json*/
+      `
     },
     // descending order test
     {
@@ -186,20 +181,15 @@ ruleTester.run('sorted-keys', rule, {
       errors: [
         {
           message: 'Keys should be sorted, please use --fix.',
-          line: 0,
-          fix: {
-            range: [0, 112],
-            text: JSON.stringify(
-              {
-                translationB: 'translation value b',
-                translationA: 'translation value a'
-              },
-              null,
-              2
-            )
-          }
+          line: 1
         }
-      ]
+      ],
+      output: `
+      /*{
+ "translationKeyB": "translation value b",
+ "translationKeyA": "translation value a"
+}*//*path/to/file.json*/
+      `
     },
     {
       code: `
@@ -218,20 +208,15 @@ ruleTester.run('sorted-keys', rule, {
       errors: [
         {
           message: 'Keys should be sorted, please use --fix.',
-          line: 0,
-          fix: {
-            range: [0, 112],
-            text: JSON.stringify(
-              {
-                äTranslationKey: 'translation value ä',
-                zTranslationKey: 'translation value z'
-              },
-              null,
-              2
-            )
-          }
+          line: 1
         }
-      ]
+      ],
+      output: `
+      /*{
+  "äTranslationKey": "translation value ä",
+  "zTranslationKey": "translation value z"
+}*//*path/to/file.json*/
+      `
     }
   ]
 });
