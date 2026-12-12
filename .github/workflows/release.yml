@@ -1,0 +1,90 @@
+name: Release and Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+      - run: npm run test
+
+  release-and-publish-npm-registry:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: write
+      pull-requests: read
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - name: Read properties from package.json
+        id: package_json
+        uses: zoexx/github-action-json-file-properties@42c424cc2a0f9dfd36c79aedb70d429c0ae3e3fa # 1.0.7
+        with:
+          file_path: package.json
+
+      - name: set git config
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email noreply@github.com
+        shell: bash
+
+      - name: Install git flow extensions
+        run: |
+          sudo apt-get install git-flow
+        shell: bash
+
+      - run: git flow init --defaults
+        shell: bash
+
+      - run: git flow release start ${{ steps.package_json.outputs.version }}
+        shell: bash
+
+      - run: git flow release finish ${{ steps.package_json.outputs.version }} --push --message "Release"
+        shell: bash
+
+      - run: npm ci
+      - run: npm publish --provenance --access public
+
+      - name: set next version
+        run: |
+          npm --no-git-tag-version version patch
+          git config user.name "GitHub Actions"
+          git config user.email noreply@github.com
+          git add package.json package-lock.json
+          git commit --message "set next version"
+          git push
+        shell: bash
+
+      - uses: release-drafter/release-drafter@v7
+        with:
+          disable-autolabeler: true
+          name: ${{ steps.package_json.outputs.version }}
+          tag: ${{ steps.package_json.outputs.version }}
+          version: ${{ steps.package_json.outputs.version }}
+          publish: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

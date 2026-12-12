@@ -3,7 +3,7 @@
   "description": "",
   "devDependencies": {
     "eslint": "^4.0.0",
-    "eslint-plugin-i18n-json": "^2.0.0"
+    "eslint-plugin-i18n-json": "npm:@brdgm/eslint-plugin-i18n-json@^4.1.3"
   },
   "license": "MIT",
   "main": "index.js",

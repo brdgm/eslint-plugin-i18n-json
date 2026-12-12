@@ -12,20 +12,20 @@ series [How to Contribute to an Open Source Project on GitHub][egghead]
 1.  Fork and clone the repo
 2.  Create a branch for your PR
 
-> Tip: Keep your `master` branch pointing at the original repository and make
+> Tip: Keep your `develop` branch pointing at this repository and make
 > pull requests from branches on your fork. To do this, run:
 >
 > ```
-> git remote add upstream https://github.com/godaddy/eslint-plugin-i18n-json.git
+> git remote add upstream https://github.com/brdgm/eslint-plugin-i18n-json.git
 > git fetch upstream
-> git branch --set-upstream-to=upstream/master master
+> git branch --set-upstream-to=upstream/develop develop
 > ```
 >
 > This will add the original repository as a "remote" called "upstream," Then
-> fetch the git information from that remote, then set your local `master`
-> branch to use the upstream master branch whenever you run `git pull`. Then you
-> can make all of your pull request branches based on this `master` branch.
-> Whenever you want to update your version of `master`, do a regular `git pull`.
+> fetch the git information from that remote, then set your local `develop`
+> branch to use the upstream develop branch whenever you run `git pull`. Then you
+> can make all of your pull request branches based on this `develop` branch.
+> Whenever you want to update your version of `develop`, do a regular `git pull`.
 
 ## Committing and Pushing changes
 
@@ -49,11 +49,12 @@ Thanks!!! :smile:
 
 ### Publishing A New Version
 
-**(ensure to lint and test beforehand)**
-
-1. `npm login --registry=https://registry.npmjs.org/`
-2. verify who you are: `npm whoami`
-3. bump `package.json` and merge
-4. `git tag vX.X.X`
-5. `git push origin --tags`
-6. `npm publish`
+1. Merge changes into `develop`, which updates the release draft.
+2. Ensure `package.json` and `package-lock.json` contain the intended release
+   version. Run `npm run test` (including lint) before releasing.
+3. In GitHub Actions, manually run **Release and Publish** on `develop`.
+   The workflow validates the project, starts and finishes a git-flow release,
+   pushes the `master`/`develop` merges and the version tag (without a `v`
+   prefix), and publishes the package to the public npm registry with provenance.
+4. The workflow increments the patch version on `develop`, pushes the
+   next-version commit, and publishes the GitHub release through Release Drafter.

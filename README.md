@@ -1,7 +1,7 @@
 # eslint-plugin-i18n-json
 
-[![Latest npm version](https://img.shields.io/npm/v/eslint-plugin-i18n-json.svg)](https://www.npmjs.com/package/eslint-plugin-i18n-json)
-[![Build Status](https://travis-ci.org/godaddy/eslint-plugin-i18n-json.svg?branch=master)](https://travis-ci.org/godaddy/eslint-plugin-i18n-json)
+[![Latest npm version](https://img.shields.io/npm/v/@brdgm/eslint-plugin-i18n-json.svg)](https://www.npmjs.com/package/@brdgm/eslint-plugin-i18n-json)
+[![Build Status](https://github.com/brdgm/eslint-plugin-i18n-json/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/brdgm/eslint-plugin-i18n-json/actions/workflows/build.yml)
 
 > Fully extendable eslint plugin for JSON i18n translation files.
 
@@ -106,7 +106,12 @@ simple
 ```
 
 **In this project directory, do the following:**
-1) >npm install --save-dev eslint-plugin-i18n-json
+1) >npm install --save-dev eslint-plugin-i18n-json@npm:@brdgm/eslint-plugin-i18n-json
+
+   This fork is published as `@brdgm/eslint-plugin-i18n-json`. The npm alias above
+   preserves the `i18n-json` plugin name and formatter paths in legacy ESLint
+   configurations and the examples.
+
 2) If you are using eslint `< 9.0.0` Create a `.eslintrc.js` file in the root dir of your project. For this example: `/simple/.eslintrc.js`.
 3) paste in the following:
     ```javascript
@@ -182,6 +187,10 @@ simple
 ## ESLint version `>= 9.0.0`
 
 - ESLint version `>= 9.0.0` uses flat configuration
+
+The example below uses the npm alias from Getting Started. If you install
+`@brdgm/eslint-plugin-i18n-json` directly instead, import from
+`'@brdgm/eslint-plugin-i18n-json'`; the `i18n-json` plugin namespace stays the same.
 
 ```javascript
 // eslint.config.(m)js
