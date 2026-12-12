@@ -4,8 +4,10 @@ const { RuleTester } = require('eslint');
 const ruleTester = new RuleTester();
 
 jest.mock('chalk', () => ({
-  bold: {
-    red: jest.fn(str => str)
+  default: {
+    bold: {
+      red: jest.fn(str => str)
+    }
   }
 }));
 

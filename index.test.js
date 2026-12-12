@@ -6,23 +6,41 @@ const processor = plugin.processors['.json'];
 const FILENAME = path.join('path', 'to', 'file.json');
 const REFERENCE_FILE = path.resolve(__dirname, 'test', 'fixtures', 'reference.json');
 
-const createLinter = () => {
+const IS_LEGACY_ESLINT = Number.parseInt(Linter.version, 10) < 9;
+
+// flat config (ESLint >= 9), as documented in the README
+const createFlatConfig = rules => [{
+  files: ['**/*.json'],
+  plugins: { 'i18n-json': plugin },
+  processor: {
+    meta: { name: '.json' },
+    ...processor
+  },
+  rules
+}];
+
+// eslintrc config (ESLint 8)
+const createLegacyLinter = () => {
   const linter = new Linter();
   Object.keys(plugin.rules).forEach((ruleName) => {
     linter.defineRule(`i18n-json/${ruleName}`, plugin.rules[ruleName]);
   });
   return linter;
 };
-
-const lintOptions = {
+const legacyOptions = {
   filename: FILENAME,
-  // the eslint cli passes the filename to the processor, Linter does not in all versions
   preprocess: source => processor.preprocess(source, FILENAME),
-  postprocess: messages => processor.postprocess(messages, FILENAME)
+  postprocess: messages => processor.postprocess(messages, FILENAME),
+  // the eslint cli lints the code blocks of all configured file extensions
+  filterCodeBlock: () => true
 };
 
-const lint = (source, rules) => createLinter().verify(source, { rules }, lintOptions);
-const lintAndFix = (source, rules) => createLinter().verifyAndFix(source, { rules }, lintOptions);
+const lint = (source, rules) => (IS_LEGACY_ESLINT
+  ? createLegacyLinter().verify(source, { rules }, legacyOptions)
+  : new Linter().verify(source, createFlatConfig(rules), FILENAME));
+const lintAndFix = (source, rules) => (IS_LEGACY_ESLINT
+  ? createLegacyLinter().verifyAndFix(source, { rules }, legacyOptions)
+  : new Linter().verifyAndFix(source, createFlatConfig(rules), FILENAME));
 
 // custom linter reporting a syntax error on line 3 of the json
 const validJsonWithLineRule = {

@@ -1,6 +1,6 @@
-const parseJson = require('parse-json');
+const { default: parseJson } = require('parse-json');
 const { isPlainObject } = require('lodash');
-const chalk = require('chalk');
+const { default: chalk } = require('chalk');
 const requireNoCache = require('./util/require-no-cache');
 const getTranslationFileSource = require('./util/get-translation-file-source');
 
