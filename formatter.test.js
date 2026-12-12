@@ -1,7 +1,9 @@
 const stripAnsi = require('strip-ansi');
 const formatter = require('./formatter');
 
-const strippedFormatter = (...args) => stripAnsi(formatter(...args));
+const strippedFormatter = (...args) => stripAnsi(formatter(...args))
+  .replace(/×/g, '✖')
+  .replace(/‼/g, '⚠');
 
 describe('formatter', () => {
   it('returns an empty string when there aren\'t any warnings or errors across all files', () => {
