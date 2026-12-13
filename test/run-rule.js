@@ -7,7 +7,10 @@ const espree = require('espree');
 
 module.exports = rule => ({ code, options, filename }) => {
   const node = espree.parse(code, {
-    comment: true
+    comment: true,
+    // eslint always provides ranges and locations
+    range: true,
+    loc: true
   });
   const receivedErrors = [];
   const test = {

@@ -3,7 +3,9 @@ const getTranslationFileSource = require('./get-translation-file-source');
 const INVALID_FILE_SOURCE = {
   valid: false,
   source: null,
-  sourceFilePath: null
+  sourceFilePath: null,
+  sourceStart: null,
+  sourceStartLine: null
 };
 
 describe('#getTranslationFileSource', () => {
@@ -41,7 +43,9 @@ describe('#getTranslationFileSource', () => {
     const node = {
       comments: [
         {
-          value: ' json source '
+          value: ' json source ',
+          range: [0, 17],
+          loc: { start: { line: 1, column: 0 } }
         },
         {
           value: ' path/to/file.json '
@@ -51,7 +55,33 @@ describe('#getTranslationFileSource', () => {
     expect(getTranslationFileSource({ context, node })).toEqual({
       valid: true,
       source: 'json source',
-      sourceFilePath: 'path/to/file.json'
+      sourceFilePath: 'path/to/file.json',
+      sourceStart: 3,
+      sourceStartLine: 1
+    });
+  });
+  it('will return the position of the source, skipping leading whitespace', () => {
+    const context = {
+      getFilename: jest.fn().mockReturnValueOnce('file.json')
+    };
+    const node = {
+      comments: [
+        {
+          value: ' \n\n  json source ',
+          range: [5, 25],
+          loc: { start: { line: 2, column: 5 } }
+        },
+        {
+          value: ' path/to/file.json '
+        }
+      ]
+    };
+    expect(getTranslationFileSource({ context, node })).toEqual({
+      valid: true,
+      source: 'json source',
+      sourceFilePath: 'path/to/file.json',
+      sourceStart: 12,
+      sourceStartLine: 4
     });
   });
 });

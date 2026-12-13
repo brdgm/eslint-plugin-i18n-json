@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Snapshot Tests for Invalid Code custom message format (upper case only) 1`] = `
 "
@@ -6,10 +6,10 @@ exports[`Snapshot Tests for Invalid Code custom message format (upper case only)
 + Received
 
   Object {
--   \\"translationKeyA\\": \\"ValidMessage<String>\\",
--   \\"translationKeyB\\": \\"ValidMessage<String>\\",
-+   \\"translationKeyA\\": \\"String('translation value a') ===> MESSAGE MUST BE IN UPPERCASE!\\",
-+   \\"translationKeyB\\": \\"String('translation value b') ===> MESSAGE MUST BE IN UPPERCASE!\\",
+-   "translationKeyA": "ValidMessage<String>",
+-   "translationKeyB": "ValidMessage<String>",
++   "translationKeyA": "String('translation value a') ===> MESSAGE MUST BE IN UPPERCASE!",
++   "translationKeyB": "String('translation value b') ===> MESSAGE MUST BE IN UPPERCASE!",
   }"
 `;
 
@@ -19,13 +19,13 @@ exports[`Snapshot Tests for Invalid Code nested translations - icu syntax check 
 + Received
 
   Object {
-    \\"levelOne\\": Object {
-      \\"levelTwo\\": Object {
--       \\"translationKeyC\\": \\"ValidMessage<String>\\",
-+       \\"translationKeyC\\": \\"String('translation value c {') ===> EXPECT_ARGUMENT_CLOSING_BRACE\\",
+    "levelOne": Object {
+      "levelTwo": Object {
+-       "translationKeyC": "ValidMessage<String>",
++       "translationKeyC": "String('translation value c {') ===> EXPECT_ARGUMENT_CLOSING_BRACE",
       },
--     \\"translationKeyB\\": \\"ValidMessage<String>\\",
-+     \\"translationKeyB\\": \\"String('translation value b {') ===> EXPECT_ARGUMENT_CLOSING_BRACE\\",
+-     "translationKeyB": "ValidMessage<String>",
++     "translationKeyB": "String('translation value b {') ===> EXPECT_ARGUMENT_CLOSING_BRACE",
     },
   }"
 `;
@@ -36,10 +36,10 @@ exports[`Snapshot Tests for Invalid Code no arrays or numbers 1`] = `
 + Received
 
   Object {
--   \\"levelOne\\": \\"ObjectContaining<ValidMessages> | ValidMessage<String>\\",
--   \\"levelTwo\\": \\"ValidMessage<String>\\",
-+   \\"levelOne\\": \\"Array [] ===> TypeError: An Array cannot be a translation value.\\",
-+   \\"levelTwo\\": \\"Number(5) ===> Message must be a String.\\",
+-   "levelOne": "ObjectContaining<ValidMessages> | ValidMessage<String>",
+-   "levelTwo": "ValidMessage<String>",
++   "levelOne": "Array [] ===> TypeError: An Array cannot be a translation value.",
++   "levelTwo": "Number(5) ===> Message must be a String.",
   }"
 `;
 
@@ -49,8 +49,8 @@ exports[`Snapshot Tests for Invalid Code no empty objects 1`] = `
 + Received
 
   Object {
--   \\"levelOne\\": \\"ObjectContaining<ValidMessages> | ValidMessage<String>\\",
-+   \\"levelOne\\": \\"Object {} ===> SyntaxError: Empty object.\\",
+-   "levelOne": "ObjectContaining<ValidMessages> | ValidMessage<String>",
++   "levelOne": "Object {} ===> SyntaxError: Empty object.",
   }"
 `;
 
@@ -60,9 +60,9 @@ exports[`Snapshot Tests for Invalid Code using "non-empty-string" validator and 
 + Received
 
   Object {
--   \\"translationKeyA\\": \\"ValidMessage<String>\\",
--   \\"translationKeyB\\": \\"ValidMessage<String>\\",
-+   \\"translationKeyA\\": \\"String('') ===> Message is Empty.\\",
-+   \\"translationKeyB\\": \\"null ===> Message is Empty.\\",
+-   "translationKeyA": "ValidMessage<String>",
+-   "translationKeyB": "ValidMessage<String>",
++   "translationKeyA": "String('') ===> Message is Empty.",
++   "translationKeyB": "null ===> Message is Empty.",
   }"
 `;

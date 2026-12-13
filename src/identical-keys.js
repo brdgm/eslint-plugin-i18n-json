@@ -56,8 +56,8 @@ const getKeyStructureToMatch = (
           message: '"filePath" rule option not specified.',
           loc: {
             start: {
-              line: 0,
-              col: 0
+              line: 1,
+              column: 0
             }
           }
         }
@@ -67,7 +67,7 @@ const getKeyStructureToMatch = (
 
   if (typeof filePath === 'string') {
     try {
-      keyStructure = requireNoCache(filePath); //eslint-disable-line
+      keyStructure = requireNoCache(filePath);
     } catch (e) {
       return {
         errors: [
@@ -75,8 +75,8 @@ const getKeyStructureToMatch = (
             message: `\n Error parsing or retrieving key structure comparison file from\n "${filePath}".\n Check the "filePath" option for this rule.\n ${e}`,
             loc: {
               start: {
-                line: 0,
-                col: 0
+                line: 1,
+                column: 0
               }
             }
           }
@@ -102,8 +102,8 @@ const getKeyStructureToMatch = (
             message: `\n Error when calling custom key structure function from\n "${filePath}".\n Check the "filePath" option for this rule.\n ${e}`,
             loc: {
               start: {
-                line: 0,
-                col: 0
+                line: 1,
+                column: 0
               }
             }
           }
@@ -125,8 +125,8 @@ const getKeyStructureToMatch = (
           message: `${e}`,
           loc: {
             start: {
-              line: 0,
-              col: 0
+              line: 1,
+              column: 0
             }
           }
         }
@@ -175,8 +175,8 @@ const identicalKeys = (context, source, sourceFilePath) => {
       message: `\n${diffString}`,
       loc: {
         start: {
-          line: 0,
-          col: 0
+          line: 1,
+          column: 0
         }
       }
     }

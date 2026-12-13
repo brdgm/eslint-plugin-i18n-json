@@ -4,7 +4,7 @@ const keyTraversals = require('./util/key-traversals');
 const getTranslationFileSource = require('./util/get-translation-file-source');
 const requireNoCache = require('./util/require-no-cache');
 
-const sortedKeys = ([{ order = 'asc', sortFunctionPath, indentSpaces = 2 } = {}], source) => {
+const sortedKeys = ([{ order = 'asc', sortFunctionPath, indentSpaces = 2 } = {}], source, sourceStart) => {
   let translations = null;
 
   try {
@@ -58,14 +58,12 @@ const sortedKeys = ([{ order = 'asc', sortFunctionPath, indentSpaces = 2 } = {}]
         message: 'Keys should be sorted, please use --fix.',
         loc: {
           start: {
-            line: 0,
-            col: 0
+            line: 1,
+            column: 0
           }
         },
         fix: fixer =>
-          fixer.replaceTextRange([0, source.length], sortedWithIndent),
-        line: 0,
-        column: 0
+          fixer.replaceTextRange([sourceStart, sourceStart + source.length], sortedWithIndent)
       }
     ];
   }
@@ -102,14 +100,14 @@ module.exports = {
   create(context) {
     return {
       Program(node) {
-        const { valid, source } = getTranslationFileSource({
+        const { valid, source, sourceStart } = getTranslationFileSource({
           context,
           node
         });
         if (!valid) {
           return;
         }
-        const errors = sortedKeys(context.options, source);
+        const errors = sortedKeys(context.options, source, sourceStart);
         errors.forEach((error) => {
           context.report(error);
         });

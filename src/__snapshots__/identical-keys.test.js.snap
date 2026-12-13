@@ -1,23 +1,22 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Snapshot Tests for Invalid Code map of comparison files - structure mismatch 1`] = `
 "
 - Expected
 + Received
 
-@@ -2,10 +2,5 @@
-    \\"translationLevelOne\\": Object {
--     \\"translationKeyA\\": \\"Message<String>\\",
--     \\"translationLevelTwo\\": Object {
--       \\"translationKeyB\\": \\"Message<String>\\",
--       \\"translationsLevelThree\\": Object {
--         \\"translationKeyC\\": \\"Message<String>\\",
-+     \\"translationKeyY\\": \\"Message<String>\\",
-+     \\"translationKeyZ\\": \\"Message<String>\\",
-    },
+@@ -2,9 +2,4 @@
+    "translationLevelOne": Object {
+-     "translationKeyA": "Message<String>",
+-     "translationLevelTwo": Object {
+-       "translationKeyB": "Message<String>",
+-       "translationsLevelThree": Object {
+-         "translationKeyC": "Message<String>",
+-       },
 -     },
--   },
-  }"
++     "translationKeyY": "Message<String>",
++     "translationKeyZ": "Message<String>",
+    },"
 `;
 
 exports[`Snapshot Tests for Invalid Code single comparison file - structure mismatch 1`] = `
@@ -25,19 +24,18 @@ exports[`Snapshot Tests for Invalid Code single comparison file - structure mism
 - Expected
 + Received
 
-@@ -2,10 +2,5 @@
-    \\"translationLevelOne\\": Object {
--     \\"translationKeyA\\": \\"Message<String>\\",
--     \\"translationLevelTwo\\": Object {
--       \\"translationKeyB\\": \\"Message<String>\\",
--       \\"translationsLevelThree\\": Object {
--         \\"translationKeyC\\": \\"Message<String>\\",
-+     \\"translationKeyY\\": \\"Message<String>\\",
-+     \\"translationKeyZ\\": \\"Message<String>\\",
-    },
+@@ -2,9 +2,4 @@
+    "translationLevelOne": Object {
+-     "translationKeyA": "Message<String>",
+-     "translationLevelTwo": Object {
+-       "translationKeyB": "Message<String>",
+-       "translationsLevelThree": Object {
+-         "translationKeyC": "Message<String>",
+-       },
 -     },
--   },
-  }"
++     "translationKeyY": "Message<String>",
++     "translationKeyZ": "Message<String>",
+    },"
 `;
 
 exports[`Snapshot Tests for Invalid Code structure generator function - structure mismatch 1`] = `
@@ -46,10 +44,10 @@ exports[`Snapshot Tests for Invalid Code structure generator function - structur
 + Received
 
   Object {
--   \\"other-key\\": \\"Message<String>\\",
-+   \\"translationLevelOne\\": Object {
-+     \\"translationKeyY\\": \\"Message<String>\\",
-+     \\"translationKeyZ\\": \\"Message<String>\\",
+-   "other-key": "Message<String>",
++   "translationLevelOne": Object {
++     "translationKeyY": "Message<String>",
++     "translationKeyZ": "Message<String>",
 +   },
   }"
 `;

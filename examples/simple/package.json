@@ -1,16 +1,14 @@
 {
-  "author": "",
-  "description": "",
-  "devDependencies": {
-    "eslint": "^4.0.0",
-    "eslint-plugin-i18n-json": "^2.0.0"
-  },
-  "license": "MIT",
-  "main": "index.js",
   "name": "simple",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "eslint --fix --ext .json,.js --format node_modules/eslint-plugin-i18n-json/formatter.js translations/"
+    "lint": "eslint --format ./node_modules/@brdgm/eslint-plugin-i18n-json/formatter.js translations/",
+    "lint:fix": "eslint --fix --format ./node_modules/@brdgm/eslint-plugin-i18n-json/formatter.js translations/"
   },
-  "version": "1.0.0"
+  "devDependencies": {
+    "@brdgm/eslint-plugin-i18n-json": "^5.0.0",
+    "eslint": "^10.0.0"
+  },
+  "license": "MIT"
 }
