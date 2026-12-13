@@ -81,10 +81,7 @@ jobs:
 
       - uses: release-drafter/release-drafter@v7
         with:
-          disable-autolabeler: true
           name: ${{ steps.package_json.outputs.version }}
           tag: ${{ steps.package_json.outputs.version }}
           version: ${{ steps.package_json.outputs.version }}
           publish: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
