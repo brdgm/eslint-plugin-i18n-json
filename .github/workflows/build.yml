@@ -22,7 +22,7 @@ jobs:
           node-version: lts/*
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         shell: bash
 
       - run: npm run test
@@ -46,7 +46,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         shell: bash
 
       - run: npm run test:smoke
@@ -69,10 +69,10 @@ jobs:
           node-version: lts/*
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
         shell: bash
 
-      - run: npm install --no-save eslint@${{ matrix.eslint-version }}
+      - run: npm install --ignore-scripts --no-save eslint@${{ matrix.eslint-version }}
         shell: bash
 
       - run: npm run jest
